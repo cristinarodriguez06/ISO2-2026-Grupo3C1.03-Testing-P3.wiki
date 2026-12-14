@@ -27,8 +27,6 @@ Para ello se utilizan Maven Surefire y JaCoCo.
 
 ## 3. Procedimiento de ejecución
 
-## 3. Procedimiento de ejecución
-
 Para ejecutar las pruebas unitarias se utiliza:
 
 ```bash
