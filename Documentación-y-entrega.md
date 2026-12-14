@@ -157,15 +157,13 @@ siguientes pasos:
 7. Generación de los informes y evidencias.
 8. Registro de los cambios mediante commits.
 9. Publicación de la rama hotfix en GitHub.
-10. Creación de una Pull Request hacia `develop`.
-11. Actualización de la documentación de la Wiki.
+10. Revisión e integración de la rama hotfix en `main`.
+11. Publicación de la release `v1.0.1`.
+12. Revisión e integración de `main` en `develop`.
+13. Actualización de la documentación de la Wiki.
 
-La Pull Request debe ser revisada por otro integrante
-del equipo antes de su integración.
-
-La integración en las ramas principales y la publicación
-de la versión estable deberán completarse de acuerdo con
-el flujo de gestión de la configuración establecido.
+Las Pull Requests han sido revisadas e integradas,
+completando el flujo de gestión de la configuración.
 
 ### 5.3. Commits de la fase de testing
 
@@ -188,10 +186,11 @@ facilita su revisión, identificación y trazabilidad.
 Las versiones estables se publican mediante GitHub
 Releases a partir de la rama `main`.
 
-La implementación y ejecución de las pruebas
-correspondientes a la versión v1.0.1 se encuentran
-completadas. Su publicación definitiva queda pendiente
-de la revisión e integración de los cambios.
+La versión `v1.0.1`, correspondiente a la incorporación
+de las pruebas unitarias, los informes y las evidencias
+de cobertura, ha sido publicada correctamente.
+
+- [Release v1.0.1](https://github.com/cristinarodriguez06/ISO2-2026-Grupo3C1.03-Testing-P3/releases/tag/v1.0.1)
 
 ## 7. Acceso al repositorio
 
@@ -254,11 +253,12 @@ cuando se encuentre disponible para su publicación.
 | Generación de informes Surefire y JaCoCo | Completada |
 | Incorporación de evidencias | Completada |
 | Publicación de la rama hotfix | Completada |
-| Creación de la Pull Request | Completada |
+| Creación y revisión de Pull Requests | Completada |
+| Integración en main | Completada |
+| Publicación de la release v1.0.1 | Completada |
+| Integración en develop | Completada |
 | Documentación de la fase de testing en la Wiki | Completada |
 | Verificación de la correspondencia con el diseño teórico | Pendiente de confirmar |
-| Revisión e integración de la Pull Request | Pendiente |
-| Publicación de la release v1.0.1 | Pendiente de confirmar |
 
 ## 10. Conclusiones
 
