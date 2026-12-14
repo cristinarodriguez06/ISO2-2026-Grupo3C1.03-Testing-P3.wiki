@@ -262,7 +262,8 @@ Los resultados detallados se recogen en la página [Resultados del testing](Resu
 
 ## 12. Gestión de la configuración
 
-La incorporación de las pruebas se ha realizado mediante una rama hotfix, manteniendo separados los cambios de testing del código original de la aplicación.
+La incorporación de las pruebas se ha realizado mediante
+la rama `hotfix/testing-problema3`.
 
 El proceso seguido ha sido:
 
@@ -274,8 +275,10 @@ El proceso seguido ha sido:
 6. Generación de los informes y evidencias.
 7. Registro de los cambios mediante commits.
 8. Publicación de la rama hotfix en GitHub.
-9. Creación de una Pull Request hacia `develop`.
-10. Documentación de los resultados en la Wiki.
+9. Revisión e integración de la rama hotfix en `main` mediante Pull Request.
+10. Publicación de la release `v1.0.1`.
+11. Revisión e integración de `main` en `develop` mediante Pull Request.
+12. Actualización de la documentación de la Wiki.
 
 ### Commits realizados
 
@@ -285,19 +288,30 @@ El proceso seguido ha sido:
 | `8048dd4` | Incorporación de las pruebas JUnit y casos de prueba del P3. |
 | `7e6cd7c` | Incorporación de informes y evidencias de cobertura. |
 
-La integración definitiva queda sujeta a la revisión y aprobación de la Pull Request.
+El proceso de integración ha finalizado correctamente,
+incorporando los cambios tanto en `main` como en `develop`.
 
 ## 13. Estado de la implementación
 
-La implementación de las pruebas JUnit se encuentra completada y verificada.
+La implementación de las pruebas JUnit se encuentra
+completada, verificada e integrada.
 
-Se han ejecutado satisfactoriamente las 376 pruebas, obteniendo una tasa de éxito del 100 %, una cobertura de instrucciones del 99 % y una cobertura de ramas del 100 %.
+Se han ejecutado satisfactoriamente las 376 pruebas,
+obteniendo una tasa de éxito del 100 %, una cobertura
+de instrucciones del 99 %, una cobertura de líneas
+del 98,73 % y una cobertura de ramas del 100 %.
 
-Los informes de ejecución y cobertura, junto con las evidencias correspondientes, se encuentran disponibles en el repositorio.
+Los informes de ejecución y cobertura, junto con las
+evidencias correspondientes, se encuentran disponibles
+en el repositorio.
 
-Los cambios se han publicado en la rama `hotfix/testing-problema3` y se ha creado una Pull Request para su revisión e integración en `develop`.
+Los cambios han sido revisados e integrados en las
+ramas `main` y `develop` mediante Pull Requests.
 
-**Estado: completado, pendiente de revisión e integración.**
+La versión estable correspondiente a la fase de testing
+se ha publicado mediante la release `v1.0.1`.
+
+**Estado: completado, verificado e integrado.**
 
 ---
 
