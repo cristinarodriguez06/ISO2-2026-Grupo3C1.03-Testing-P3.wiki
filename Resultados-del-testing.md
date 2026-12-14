@@ -214,18 +214,18 @@ de las pruebas realizada en la rama
 
 El proceso seguido ha sido:
 
-1. Creación de la rama hotfix desde `develop`.
-2. Incorporación y configuración de las pruebas JUnit.
-3. Ejecución y validación de las pruebas.
-4. Generación de los informes de Surefire y JaCoCo.
-5. Incorporación de los informes y evidencias al repositorio.
-6. Registro de los cambios mediante commits.
-7. Publicación de la rama hotfix en GitHub.
-8. Creación de la Pull Request hacia `develop`.
-9. Documentación de los resultados en la Wiki.
+1. Incorporación y configuración de las pruebas JUnit.
+2. Ejecución y validación de las pruebas.
+3. Generación de los informes de Surefire y JaCoCo.
+4. Incorporación de los informes y evidencias al repositorio.
+5. Registro de los cambios mediante commits.
+6. Publicación de la rama hotfix en GitHub.
+7. Revisión e integración de la rama hotfix en `main`.
+8. Publicación de la release `v1.0.1`.
+9. Revisión e integración de `main` en `develop`.
+10. Documentación de los resultados en la Wiki.
 
-La integración definitiva queda pendiente de la revisión
-y aprobación de la Pull Request.
+El proceso de integración ha finalizado correctamente.
 
 ## 10. Enlaces
 
@@ -258,9 +258,11 @@ Los informes y evidencias generados permiten documentar
 los resultados obtenidos y facilitar futuras tareas
 de mantenimiento y pruebas de regresión.
 
-La fase de implementación y ejecución de las pruebas
-se encuentra completada, quedando pendiente la revisión
-e integración de los cambios.
+La fase de implementación, ejecución, revisión e
+integración de las pruebas se encuentra completada.
+
+Los cambios están disponibles en las ramas `main`
+y `develop`, así como en la release `v1.0.1`.
 
 ---
 
