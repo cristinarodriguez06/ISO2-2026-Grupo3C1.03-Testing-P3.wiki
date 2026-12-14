@@ -35,10 +35,9 @@ detectar posibles errores en la implementación.
 | Git | Control de versiones. |
 | GitHub | Gestión de ramas, revisiones y publicación de resultados. |
 
-## 4. Estructura prevista de las pruebas
+## 4. Estructura de las pruebas
 
-La implementación inicial de las pruebas se organiza
-mediante la siguiente estructura:
+La implementación de las pruebas se organiza mediante la siguiente estructura:
 
     src/test/
     ├── java/
@@ -54,8 +53,7 @@ mediante la siguiente estructura:
 Esta estructura permite separar el código de producción
 del código correspondiente a las pruebas.
 
-La estructura definitiva se comprobará tras la
-integración de la rama hotfix.
+La estructura se ha comprobado durante la ejecución de las pruebas en la rama `hotfix/testing-problema3`, verificando la correcta separación entre el código de producción y el código de pruebas.
 
 ## 5. Descripción de las clases de prueba
 
@@ -79,6 +77,8 @@ Se contemplan pruebas relacionadas con:
 En los casos inválidos se comprueba que el constructor
 lanza la excepción IllegalArgumentException.
 
+Se han ejecutado un total de 16 pruebas, todas ellas superadas correctamente.
+
 ### 5.2. ControladorRiegoTest
 
 Esta clase comprueba la lógica de negocio del sistema.
@@ -100,11 +100,15 @@ y la franja de máxima insolación.
 Se incluyen comprobaciones relacionadas con las técnicas
 de diseño de pruebas estudiadas en la asignatura.
 
+Se han ejecutado un total de 359 pruebas, todas ellas superadas correctamente. La clase `ControladorRiego` ha alcanzado una cobertura del 100 % de instrucciones y ramas.
+
 ### 5.3. MainTest
 
 Esta clase tiene como finalidad comprobar el funcionamiento
 de la clase Main y verificar que las recomendaciones
 mostradas por consola coinciden con los resultados esperados.
+
+Se ha ejecutado una prueba, superada correctamente.
 
 ## 6. Pruebas parametrizadas
 
@@ -128,8 +132,7 @@ contempladas se encuentran:
 
 ## 7. Datos de prueba
 
-La implementación inicial utiliza un fichero casos.csv
-para almacenar conjuntos de casos de prueba.
+La implementación utiliza el fichero `casos.csv`, ubicado en `src/test/resources`, para almacenar los conjuntos de casos de prueba.
 
 Cada registro identifica:
 
@@ -147,8 +150,7 @@ correspondencia con la memoria teórica.
 
 ## 8. Técnicas de prueba implementadas
 
-La implementación deberá cubrir los casos diseñados
-mediante las siguientes técnicas:
+El diseño teórico de los casos de prueba contempla las siguientes técnicas, que sirven como base para la implementación de las pruebas JUnit:
 
 ### Clases de equivalencia
 
@@ -188,42 +190,50 @@ justificando los casos cuya cobertura no sea alcanzable.
 
 ## 9. Configuración de Maven
 
-El fichero pom.xml de la versión con pruebas deberá
-incluir:
+El fichero `pom.xml` se ha actualizado para incorporar las dependencias y herramientas necesarias para la ejecución de las pruebas y la generación de los informes.
 
-- Dependencias de JUnit 5.
-- Maven Surefire Plugin.
-- Maven Surefire Report Plugin.
-- JaCoCo Maven Plugin.
-- Umbral mínimo del 80 % de cobertura de líneas.
-- Umbral mínimo del 80 % de cobertura de ramas.
-- Configuración haltOnFailure con valor true.
+| Herramienta | Versión |
+|---|---|
+| Java | 21 |
+| JUnit Jupiter | 5.11.0 |
+| Maven Compiler Plugin | 3.13.0 |
+| Maven Surefire Plugin | 3.3.0 |
+| Maven Surefire Report Plugin | 3.3.0 |
+| JaCoCo Maven Plugin | 0.8.13 |
 
-Esta configuración permitirá automatizar la ejecución
-de las pruebas y comprobar el cumplimiento de los
-requisitos de cobertura durante la construcción.
+Se ha configurado JaCoCo para generar automáticamente el informe de cobertura durante la fase `verify` de Maven y comprobar que se alcanza un mínimo del 80 % de cobertura de líneas.
+
+La ejecución realizada ha superado este umbral y ha alcanzado una cobertura de ramas del 100 %.
+
+La configuración permite automatizar la ejecución de las pruebas y verificar el cumplimiento de los criterios de cobertura durante la construcción del proyecto.
 
 ## 10. Ejecución de las pruebas
 
-Una vez incorporada la configuración definitiva,
-las pruebas podrán ejecutarse mediante los comandos:
+Para ejecutar las pruebas unitarias se utiliza el siguiente comando:
 
-    mvn clean test
+```bash
+mvn clean test
+```
 
-Para ejecutar las pruebas y verificar el cumplimiento
-de los criterios de cobertura:
+Para ejecutar las pruebas, generar el informe de JaCoCo y verificar el cumplimiento de los criterios de cobertura:
 
-    mvn clean verify
+```bash
+mvn clean verify
+```
 
 Para generar el informe de Surefire:
 
-    mvn surefire-report:report-only
+```bash
+mvn org.apache.maven.plugins:maven-surefire-report-plugin:3.3.0:report-only "-DoutputDirectory=target/site"
+```
+
+La ejecución de las pruebas ha finalizado correctamente con el resultado `BUILD SUCCESS`.
+
+Se han ejecutado 376 pruebas, todas ellas superadas, sin errores, fallos ni pruebas omitidas. Asimismo, se ha superado la cobertura mínima exigida.
 
 ## 11. Informes generados
 
-Los informes de ejecución y cobertura se obtendrán
-mediante Surefire y JaCoCo.
-
+Los informes de ejecución y cobertura se han generado mediante Maven Surefire y JaCoCo.
 Surefire proporciona información sobre:
 
 - Número de pruebas ejecutadas.
@@ -242,34 +252,52 @@ JaCoCo proporciona información sobre:
 - Cobertura de clases.
 - Complejidad ciclomática.
 
-Los resultados definitivos se documentarán en la página
-Resultados del testing.
+Los informes generados y las capturas de los resultados se han incorporado al directorio `docs/pruebas` del repositorio.
+
+- [Informe de Surefire](https://github.com/cristinarodriguez06/ISO2-2026-Grupo3C1.03-Testing-P3/blob/7e6cd7c/docs/pruebas/surefire-report.html)
+- [Informe de JaCoCo](https://github.com/cristinarodriguez06/ISO2-2026-Grupo3C1.03-Testing-P3/tree/7e6cd7c/docs/pruebas/jacoco)
+- [Evidencias de ejecución y cobertura](https://github.com/cristinarodriguez06/ISO2-2026-Grupo3C1.03-Testing-P3/tree/7e6cd7c/docs/pruebas/evidencias)
+
+Los resultados detallados se recogen en la página [Resultados del testing](Resultados-del-testing).
 
 ## 12. Gestión de la configuración
 
-Las pruebas se incorporarán siguiendo el flujo de
-gestión de la configuración establecido para el proyecto:
+La incorporación de las pruebas se ha realizado mediante una rama hotfix, manteniendo separados los cambios de testing del código original de la aplicación.
 
-1. Publicación de la implementación inicial mediante
-   la release v1.0.0.
-2. Creación de la rama hotfix/pruebas-junit desde main.
-3. Implementación, adaptación y ejecución de las pruebas.
-4. Revisión mediante Pull Request.
-5. Integración en main.
-6. Publicación de la release v1.0.1.
-7. Integración de los cambios en develop.
-8. Publicación de los resultados en la Wiki.
+El proceso seguido ha sido:
+
+1. Actualización de la rama `develop`.
+2. Creación de la rama `hotfix/testing-problema3`.
+3. Configuración de JUnit, Maven Surefire y JaCoCo.
+4. Incorporación de las pruebas JUnit y del fichero CSV.
+5. Ejecución de las pruebas y verificación de la cobertura.
+6. Generación de los informes y evidencias.
+7. Registro de los cambios mediante commits.
+8. Publicación de la rama hotfix en GitHub.
+9. Creación de una Pull Request hacia `develop`.
+10. Documentación de los resultados en la Wiki.
+
+### Commits realizados
+
+| Commit | Descripción |
+|---|---|
+| `8cd80e4` | Configuración de JUnit, Surefire y JaCoCo. |
+| `8048dd4` | Incorporación de las pruebas JUnit y casos de prueba del P3. |
+| `7e6cd7c` | Incorporación de informes y evidencias de cobertura. |
+
+La integración definitiva queda sujeta a la revisión y aprobación de la Pull Request.
 
 ## 13. Estado de la implementación
 
-La implementación inicial de las pruebas se encuentra
-pendiente de adaptación al diseño teórico definitivo,
-validación e integración mediante el flujo de ramas
-establecido.
+La implementación de las pruebas JUnit se encuentra completada y verificada.
 
-La documentación se actualizará con las evidencias
-de ejecución y los enlaces correspondientes una vez
-finalizada esta fase.
+Se han ejecutado satisfactoriamente las 376 pruebas, obteniendo una tasa de éxito del 100 %, una cobertura de instrucciones del 99 % y una cobertura de ramas del 100 %.
+
+Los informes de ejecución y cobertura, junto con las evidencias correspondientes, se encuentran disponibles en el repositorio.
+
+Los cambios se han publicado en la rama `hotfix/testing-problema3` y se ha creado una Pull Request para su revisión e integración en `develop`.
+
+**Estado: completado, pendiente de revisión e integración.**
 
 ---
 
