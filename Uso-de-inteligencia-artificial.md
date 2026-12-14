@@ -1,4 +1,3 @@
-
 # Uso de inteligencia artificial
 
 ## 1. Introducción
@@ -17,11 +16,11 @@ comprensión de las técnicas estudiadas en la asignatura.
 | Característica | ChatGPT | OpenAI Codex |
 |---|---|---|
 | Proveedor | OpenAI | OpenAI |
-| Modelo | Pendiente de confirmar | Pendiente de confirmar |
+| Modelo | GPT-6.2 (fase de testing) | Pendiente de confirmar |
 | Cuantización | No disponible | No disponible |
 | Entorno | Aplicación web de ChatGPT | Visual Studio Code |
 | Modalidad de uso | Asistente conversacional | Agente de programación |
-| Finalidad | Análisis, diseño, programación y documentación | Generación de código, pruebas y configuración |
+| Finalidad | Análisis, diseño, programación, testing y documentación | Generación de código, pruebas y configuración |
 
 La información relativa a la cuantización de los modelos
 no está disponible para los integrantes, dado que se
@@ -76,8 +75,8 @@ Se ha utilizado como apoyo para analizar:
 - La cobertura de decisiones.
 - La cobertura MC/DC.
 
-El diseño definitivo deberá contrastarse con la memoria
-teórica elaborada por los responsables de esta fase.
+El diseño debe contrastarse con la memoria teórica
+elaborada por los responsables de esta fase.
 
 ### 3.5. Documentación
 
@@ -91,6 +90,25 @@ la redacción y organización de:
 - Documentación de las clases y métodos.
 - Gestión de ramas y versiones.
 - Descripciones de las releases.
+
+### 3.6. Implementación y ejecución de las pruebas de laboratorio
+
+Durante la fase de testing, ChatGPT se ha utilizado
+como herramienta de apoyo para:
+
+- Incorporar las pruebas JUnit al proyecto existente.
+- Configurar las dependencias y plugins del fichero `pom.xml`.
+- Configurar el entorno de ejecución con Java 21.
+- Ejecutar las pruebas mediante Maven.
+- Interpretar los resultados de Surefire y JaCoCo.
+- Comprobar el cumplimiento de los requisitos de cobertura.
+- Generar y organizar los informes y evidencias.
+- Gestionar la rama hotfix, los commits y la Pull Request.
+- Actualizar la documentación de la Wiki con los resultados obtenidos.
+
+Las indicaciones proporcionadas se han comprobado mediante
+la ejecución de los comandos y la revisión de los informes
+generados por las herramientas de testing.
 
 ## 4. Uso de OpenAI Codex
 
@@ -126,11 +144,15 @@ Codex ha asistido en la configuración de:
 
 La herramienta se ha utilizado para ejecutar comandos
 Maven, identificar errores, analizar los resultados
-de las pruebas y estudiar la cobertura alcanzada.
+de las pruebas y estudiar la cobertura alcanzada
+durante la preparación inicial.
 
-La implementación inicial deberá revisarse y adaptarse
-a los casos de prueba definitivos antes de su integración
-en las ramas principales del repositorio.
+Posteriormente, las pruebas se han incorporado al proyecto
+y se han ejecutado mediante Maven, obteniendo un total de
+376 pruebas superadas, sin fallos ni errores.
+
+La correspondencia completa con los casos de prueba
+del diseño teórico debe verificarse de forma independiente.
 
 ## 5. Ejemplos representativos de instrucciones
 
@@ -140,28 +162,59 @@ como las siguientes:
 
 ### Análisis e implementación
 
-Analizar el enunciado del problema 3, identificar sus
-reglas de negocio y proponer una implementación en Java
-utilizando Maven y separando la lógica de negocio
-de la presentación.
+> Analizar el enunciado del problema 3, identificar sus
+> reglas de negocio y proponer una implementación en Java
+> utilizando Maven y separando la lógica de negocio
+> de la presentación.
 
 ### Testing
 
-Analizar el código existente y generar pruebas unitarias
-mediante JUnit 5, aplicando las técnicas de diseño de
-pruebas estudiadas en la asignatura.
+> Analizar el código existente y generar pruebas unitarias
+> mediante JUnit 5, aplicando las técnicas de diseño de
+> pruebas estudiadas en la asignatura.
 
 ### Cobertura
 
-Configurar Surefire y JaCoCo, ejecutar las pruebas
-mediante Maven y analizar los resultados de ejecución
-y cobertura.
+> Configurar Surefire y JaCoCo, ejecutar las pruebas
+> mediante Maven y analizar los resultados de ejecución
+> y cobertura.
 
 ### Documentación
 
-Generar documentación técnica en Markdown que describa
-las clases, los métodos, las reglas de negocio y las
-decisiones de diseño adoptadas.
+> Generar documentación técnica en Markdown que describa
+> las clases, los métodos, las reglas de negocio y las
+> decisiones de diseño adoptadas.
+
+### Configuración del entorno de testing
+
+> Analiza la configuración actual del fichero pom.xml
+> e indica qué dependencias y plugins deben incorporarse
+> para ejecutar las pruebas con JUnit 5, generar informes
+> mediante Surefire y JaCoCo y verificar una cobertura
+> mínima del 80 %.
+
+### Análisis de los resultados
+
+> Analiza los informes de ejecución de Surefire y
+> cobertura de JaCoCo. Identifica el número de pruebas
+> superadas, los porcentajes de cobertura obtenidos y
+> comprueba si se cumplen los requisitos establecidos
+> en el enunciado.
+
+### Gestión de la configuración
+
+> Indica los pasos necesarios para incorporar las pruebas
+> de laboratorio mediante una rama hotfix, organizar los
+> cambios en commits diferenciados y crear una Pull Request
+> para su revisión e integración.
+
+### Revisión de la documentación
+
+> Revisa el contenido existente de la Wiki del problema 3
+> e identifica qué apartados deben actualizarse tras la
+> ejecución de las pruebas. Conserva la estructura y la
+> documentación previa e incorpora únicamente los
+> resultados reales, las evidencias y los cambios realizados.
 
 Estos ejemplos resumen las instrucciones utilizadas;
 no constituyen una transcripción literal de todos
@@ -181,13 +234,34 @@ Durante la implementación se han realizado:
 - Compilación del proyecto mediante Maven.
 - Ejecución manual del programa.
 - Comprobación de las seis recomendaciones posibles.
-- Ejecución inicial de pruebas unitarias.
-- Revisión de los informes iniciales de cobertura.
+- Ejecución de las 376 pruebas unitarias mediante Maven.
+- Revisión de los informes de Surefire y JaCoCo.
+- Comprobación del cumplimiento de la cobertura mínima.
+- Verificación de la cobertura de la lógica de negocio.
+- Revisión de los cambios incorporados al repositorio.
+- Comprobación de los resultados documentados en la Wiki.
 
-La validación definitiva de las pruebas incluirá
-su correspondencia con la memoria teórica y la
-comprobación de los resultados mediante JUnit,
-Surefire y JaCoCo.
+La validación de la ejecución se ha realizado mediante
+JUnit, Surefire y JaCoCo, obteniendo los siguientes resultados:
+
+| Indicador | Resultado |
+|---|---:|
+| Pruebas ejecutadas | 376 |
+| Pruebas superadas | 376 |
+| Fallos | 0 |
+| Errores | 0 |
+| Tasa de éxito | 100 % |
+| Cobertura de instrucciones | 99 % |
+| Cobertura de líneas | 98,73 % |
+| Cobertura de ramas | 100 % |
+| Cobertura de ControladorRiego | 100 % |
+
+Los resultados se han contrastado con los informes
+generados durante la ejecución de las pruebas.
+
+La cobertura estructural obtenida no sustituye la
+comprobación de la correspondencia entre los casos
+implementados y las técnicas del diseño teórico.
 
 ## 7. Limitaciones identificadas
 
@@ -215,6 +289,11 @@ La inteligencia artificial ha servido como herramienta
 de apoyo durante el desarrollo del problema 3,
 facilitando la implementación, la identificación de
 casos de prueba y la elaboración de documentación.
+
+Su utilización también ha facilitado la configuración
+del entorno de testing, la interpretación de los
+informes de ejecución y cobertura y la gestión de
+los cambios en el repositorio.
 
 Su utilización debe complementarse con la revisión
 humana, la comprensión del código y la comprobación
